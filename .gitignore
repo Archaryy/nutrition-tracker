@@ -12,6 +12,7 @@ __pycache__/
 photos/
 
 my_ingredients.csv
+foodtracker.db
 
 # model training
 eval/

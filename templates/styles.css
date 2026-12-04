@@ -327,9 +327,9 @@ section.group + section.group h2 { margin-top: 1.4rem; }
   .cols.three { grid-template-columns: minmax(19rem, 24rem) minmax(0, 1.5fr) minmax(0, 1fr); }
   .panel { position: sticky; top: 1.2rem; min-height: calc(100vh - 6.5rem); margin-bottom: 0; padding: 1.6rem 1.6rem 1.8rem; }
   .panel.fit { min-height: 60vh; }
-  .cta-row { display: flex; gap: .9rem; margin-bottom: 1.6rem; }
-  .cta-row .btn { height: 4.2rem; font-size: 1.15rem; flex: 1; white-space: nowrap; }
-  .cta-row .btn.primary { flex: 2; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 1.6rem; }
+  .cta-row .btn { height: 4.2rem; font-size: 1.15rem; flex: 1 1 11rem; min-width: 0; white-space: nowrap; }
+  .cta-row .btn.primary { flex-grow: 2; }
   .cta-row .btn .ic { width: 1.5rem; height: 1.5rem; }
   .split { display: block; }
   .big { font-size: 4.6rem; }

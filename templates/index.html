@@ -61,7 +61,7 @@
           {% for e in group %}
             <li class="item">
               <div class="item-main"><b>{{ e.name }}</b>
-                <small>{{ e.eaten_at[11:16] }} &middot; {{ "%g"|format(e.servings) }} &times; {{ e.serving_label }}</small></div>
+                <small>{{ e.eaten_at[11:16] }} &middot; {% if e.serving_label == "100 g" %}{{ "%g"|format(e.servings * 100) }} g{% elif e.servings == 1 %}{{ e.serving_label }}{% else %}{{ "%g"|format(e.servings) }} &times; {{ e.serving_label }}{% endif %}</small></div>
               <span class="item-kcal">{{ "%.0f"|format(e.kcal) }}</span>
               <form method="post" action="/delete/{{ e.id }}" onsubmit="return confirm('Hapus entri ini?')">
                 <input type="hidden" name="day" value="{{ day.isoformat() }}">
@@ -81,7 +81,7 @@
           <ul class="items">
           {% for e in entries if e.meal_type not in meal_types %}
             <li class="item">
-              <div class="item-main"><b>{{ e.name }}</b><small>{{ e.eaten_at[11:16] }} &middot; {{ "%g"|format(e.servings) }} &times; {{ e.serving_label }}</small></div>
+              <div class="item-main"><b>{{ e.name }}</b><small>{{ e.eaten_at[11:16] }} &middot; {% if e.serving_label == "100 g" %}{{ "%g"|format(e.servings * 100) }} g{% elif e.servings == 1 %}{{ e.serving_label }}{% else %}{{ "%g"|format(e.servings) }} &times; {{ e.serving_label }}{% endif %}</small></div>
               <span class="item-kcal">{{ "%.0f"|format(e.kcal) }}</span>
               <form method="post" action="/delete/{{ e.id }}" onsubmit="return confirm('Hapus entri ini?')">
                 <input type="hidden" name="day" value="{{ day.isoformat() }}">
