@@ -121,6 +121,37 @@ def user_foods(conn):
     return rows
 
 
+def dish_foods(conn):
+    """Your saved dishes (recipes), shaped like foods.csv rows with values per 100 g of the
+    finished dish. Photo-made '100 g' helper dishes are skipped, and so is a dish that is just
+    one ingredient under the same name (the ingredient already covers it)."""
+    rows = []
+    for d in conn.execute("""
+            SELECT d.id, d.name, COUNT(*) AS n, SUM(di.grams) AS grams,
+                   SUM(i.kcal_per_100g * di.grams / 100.0) AS kcal,
+                   SUM(i.protein_per_100g * di.grams / 100.0) AS protein,
+                   SUM(i.carbs_per_100g * di.grams / 100.0) AS carbs,
+                   SUM(i.fat_per_100g * di.grams / 100.0) AS fat,
+                   MAX(i.name = d.name COLLATE NOCASE) AS same_name
+            FROM dishes d JOIN dish_ingredients di ON di.dish_id = d.id
+            JOIN ingredients i ON i.id = di.ingredient_id
+            WHERE COALESCE(d.notes, '') NOT IN ('photo', 'auto')
+            GROUP BY d.id ORDER BY d.name"""):
+        # under 50 g the recipe lists only part of what you eat (a tea with just its sugar), so
+        # grams eaten could not be turned into servings honestly
+        if not d["grams"] or d["grams"] < 50 or (d["n"] == 1 and d["same_name"]):
+            continue
+        k = 100.0 / d["grams"]
+        words = tokens(d["name"])
+        rows.append({"food_id": f"dish_{d['id']}", "name": d["name"], "source": "resep",
+                     "kcal": d["kcal"] * k, "protein_g": d["protein"] * k,
+                     "carbs_g": d["carbs"] * k, "fat_g": d["fat"] * k,
+                     "macros_imputed": "no", "imputed_fields": "", "dish_grams": d["grams"],
+                     "_tokens": set(words), "_main": set(words), "_order": words,
+                     "_fam": family_of(words), "_bonus": 0.15})
+    return rows
+
+
 def _score(wanted, flat, food, kind=None):
     """How well one food fits the words we were given (about 0 to 1.2)."""
     cand = food["_tokens"]

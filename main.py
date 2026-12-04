@@ -3,7 +3,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from database import get_connection, init_db
-from food_match import load_foods, suggest, user_foods, CONFIDENT
+from food_match import load_foods, suggest, user_foods, dish_foods, CONFIDENT
 from food_match import search as search_foods
 import weights
 import base64
@@ -399,7 +399,7 @@ def _catalog(conn):
     for r in conn.execute("SELECT id, source FROM ingredients WHERE source IS NOT NULL"):
         for code in re.findall(r"(?:tkpi|myfcd)_\d{4}", r["source"], re.I):
             imported[code.lower()] = f"ing_{r['id']}"
-    foods = mine + [f for f in _FOODS_CSV if f["food_id"] not in imported]
+    foods = mine + dish_foods(conn) + [f for f in _FOODS_CSV if f["food_id"] not in imported]
     labels, lookup = photo_log.label_map(foods)
     by_id = {f["food_id"]: f for f in foods}
     for code, ing in imported.items():
@@ -423,7 +423,7 @@ def food_search(q: str = ""):
         foods, labels, _, _ = _catalog(conn)
     label_of = {f["food_id"]: l for f, l in zip(foods, labels)}
     return [{"label": label_of[f["food_id"]], "kcal": round(float(f["kcal"] or 0)),
-             "mine": f["food_id"].startswith("ing_")}
+             "mine": f["food_id"].startswith(("ing_", "dish_"))}
             for f in search_foods(q, foods, limit=8)]
 
 
