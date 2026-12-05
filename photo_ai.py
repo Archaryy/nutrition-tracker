@@ -11,8 +11,17 @@ import re
 import urllib.error
 import urllib.request
 
+import database  # noqa: F401  (importing it loads your .env file before the settings below are read)
+
+# PHOTO_PROVIDER=ollama (default, runs on your computer) or gemini (Google's cloud API)
+PROVIDER = os.environ.get("PHOTO_PROVIDER", "ollama").lower()
+CLOUD = PROVIDER == "gemini"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.environ.get("OLLAMA_MODEL", "qwen3-vl:8b-instruct")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3-vl:8b-instruct")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+GEMINI_URL = os.environ.get("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta")
+MODEL = GEMINI_MODEL if CLOUD else OLLAMA_MODEL
 TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "300"))
 
 KINDS = ("rice", "noodle", "bread", "chicken", "beef", "pork", "fish", "seafood", "egg",
@@ -102,10 +111,60 @@ def parse_items(text):
     return unique[:15]
 
 
+def _mime_type(image_bytes):
+    if image_bytes[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if image_bytes[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/jpeg"
+
+
+def _analyze_gemini(image_bytes):
+    """Send the photo to the Gemini API and return the detected items."""
+    if not GEMINI_KEY:
+        raise PhotoAIError("GEMINI_API_KEY is not set. Put it in your .env file.")
+    payload = {
+        "contents": [{"parts": [
+            {"inline_data": {"mime_type": _mime_type(image_bytes),
+                             "data": base64.b64encode(image_bytes).decode("ascii")}},
+            {"text": build_prompt()}]}],
+        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+    }
+    request = urllib.request.Request(
+        f"{GEMINI_URL.rstrip('/')}/models/{GEMINI_MODEL}:generateContent",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            reply = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 403):
+            raise PhotoAIError(f"Gemini rejected the request ({e.code}). Check GEMINI_API_KEY and GEMINI_MODEL.")
+        if e.code == 429:
+            raise PhotoAIError("Gemini free limit reached for now. Wait a minute, or try again tomorrow.")
+        raise PhotoAIError(f"Gemini returned an error ({e.code}).")
+    except (urllib.error.URLError, TimeoutError, ConnectionError):
+        raise PhotoAIError("Cannot reach the Gemini API. Check your internet connection.")
+    try:
+        text = reply["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError):
+        raise PhotoAIError("Gemini gave no answer for this photo (it may have been blocked). Try another photo.")
+    return parse_items(text)
+
+
 def analyze(image_bytes):
+    """Send the photo to the chosen model and return the detected items."""
+    if CLOUD:
+        return _analyze_gemini(image_bytes)
+    return _analyze_ollama(image_bytes)
+
+
+def _analyze_ollama(image_bytes):
     """Send the photo to Ollama and return the detected items."""
     payload = {
-        "model": MODEL,
+        "model": OLLAMA_MODEL,
         "stream": False,
         "format": "json",
         "think": False,                 # answer directly (some models "think" first and are slow)
@@ -121,7 +180,7 @@ def analyze(image_bytes):
             reply = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            raise PhotoAIError(f"Ollama does not have the model '{MODEL}'. Run: ollama pull {MODEL}")
+            raise PhotoAIError(f"Ollama does not have the model '{OLLAMA_MODEL}'. Run: ollama pull {OLLAMA_MODEL}")
         raise PhotoAIError(f"Ollama returned an error ({e.code}).")
     except (urllib.error.URLError, TimeoutError, ConnectionError):
         raise PhotoAIError("Cannot reach Ollama. Is it running? Start it, then try again.")

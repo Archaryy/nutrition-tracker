@@ -15,7 +15,7 @@
       <label><input type="radio" name="plate" value="28"><span>28 cm</span></label>
     </div>
     <p class="hint">Ukur garis tengah piring sekali saja (kecil 20, sedang 24, besar 28). Dipakai untuk memperkirakan berat dari seberapa penuh piringnya.</p>
-    <p class="hint">Dianalisis di komputer ini oleh model lokal ({{ model }}), tidak dikirim ke internet. Hasilnya perkiraan; kamu memeriksa dan mengoreksinya sebelum disimpan.</p>
+    <p class="hint">{% if cloud %}Foto dikirim ke Google ({{ model }}) untuk dianalisis. Pada paket gratis, Google dapat memakai data ini untuk meningkatkan produknya.{% else %}Dianalisis di komputer ini oleh model lokal ({{ model }}), tidak dikirim ke internet.{% endif %} Hasilnya perkiraan; kamu memeriksa dan mengoreksinya sebelum disimpan.</p>
   </section>
 
   <div class="form-narrow">
