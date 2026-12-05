@@ -23,6 +23,7 @@ GR003 = Cumi
 GP004 = Ikan asin
 CP077 = Tempe      # raw. Fried tempe = raw tempe + oil, see recipes
 CP061 = Tahu      # raw. Fried tofu = raw tofu + oil, see recipes
+FR019 = Daging kambing
 
 # --- Fats, coconut, nuts
 KR012 = Minyak goreng
@@ -42,6 +43,7 @@ DR097 = Kacang panjang
 DR161 = Tomat
 DR109 = Ketimun
 AR015 = Jagung muda
+DR071 = Daun singkong
 
 # --- Seasoning
 NR007 = Bawang merah
@@ -51,6 +53,7 @@ NR014 = Cabai merah
 NR015 = Cabai rawit
 NP011 = Terasi
 NP009 = Saos tomat
+NR019 = Kemiri
 
 # --- Sweet, snacks, drinks, fruit
 MP007 = Gula pasir      # TKPI calls it 'Gula putih'
