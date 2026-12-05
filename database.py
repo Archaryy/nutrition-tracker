@@ -1,11 +1,123 @@
+import os
 import sqlite3
+from pathlib import Path
 
-DB_FILE = "foodtracker.db"
+def _load_env_file(name=".env"):
+    """Read KEY=value lines from a file next to this one. Real environment variables win."""
+    path = Path(__file__).with_name(name)
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
+DB_FILE = os.environ.get("DB_FILE", "foodtracker.db")
+
+# Set these two to use a Turso database in the cloud. Leave them empty to keep using the local file.
+TURSO_URL = os.environ.get("TURSO_DATABASE_URL", "")
+TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
+
+
+class Row(tuple):
+    """A result row you can read by position (row[0]) or by column name (row["kcal"]), like sqlite3.Row."""
+
+    def __new__(cls, names, values):
+        row = super().__new__(cls, values)
+        row._names = tuple(names)
+        return row
+
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            try:
+                return tuple.__getitem__(self, self._names.index(key))
+            except ValueError:
+                raise IndexError(f"No column named {key!r}")
+        return tuple.__getitem__(self, key)
+
+    def keys(self):
+        return list(self._names)
+
+
+class _Cursor:
+    def __init__(self, cur):
+        self._cur = cur
+        # remember the id now: libsql may reuse one cursor, and the next INSERT would overwrite it
+        self._lastrowid = cur.lastrowid
+        self._rowcount = cur.rowcount
+
+    def _names(self):
+        return [d[0] for d in (self._cur.description or [])]
+
+    def fetchone(self):
+        r = self._cur.fetchone()
+        return None if r is None else Row(self._names(), r)
+
+    def fetchall(self):
+        names = self._names()
+        return [Row(names, r) for r in self._cur.fetchall()]
+
+    def __iter__(self):
+        return iter(self.fetchall())
+
+    @property
+    def lastrowid(self):
+        return self._lastrowid
+
+    @property
+    def rowcount(self):
+        return self._rowcount
+
+
+class _TursoConnection:
+    """Wraps the libsql connection so the rest of the app can stay exactly as it is."""
+
+    def __init__(self, raw):
+        self._raw = raw
+
+    def execute(self, sql, params=()):
+        return _Cursor(self._raw.execute(sql, params))
+
+    def executemany(self, sql, rows):
+        return _Cursor(self._raw.executemany(sql, rows))
+
+    def executescript(self, script):
+        self._raw.executescript(script)
+
+    def commit(self):
+        self._raw.commit()
+
+    def rollback(self):
+        self._raw.rollback()
+
+    def close(self):
+        self._raw.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type is None:
+            self.commit()
+        else:
+            self.rollback()
+        return False
 
 
 def get_connection():
-    conn = sqlite3.connect(DB_FILE)
-    conn.row_factory = sqlite3.Row  # lets us read columns by name
+    if TURSO_URL:
+        import libsql
+        conn = _TursoConnection(libsql.connect(TURSO_URL, auth_token=TURSO_TOKEN))
+    elif os.environ.get("USE_LIBSQL_FILE"):          # local test of the wrapper, no account needed
+        import libsql
+        conn = _TursoConnection(libsql.connect(DB_FILE))
+    else:
+        conn = sqlite3.connect(DB_FILE)
+        conn.row_factory = sqlite3.Row  # lets us read columns by name
     conn.execute("PRAGMA foreign_keys = ON")  # enforce links between tables
     return conn
 

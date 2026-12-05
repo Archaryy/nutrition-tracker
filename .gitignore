@@ -12,9 +12,13 @@ __pycache__/
 photos/
 
 my_ingredients.csv
+test.db
 
 # model training
 eval/
 debug_photo.py
 
 nasi-ayamgr.jpg
+
+.env
+.vscode
