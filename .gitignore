@@ -22,3 +22,5 @@ nasi-ayamgr.jpg
 
 .env
 .vscode
+.vercel/
+*.db

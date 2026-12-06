@@ -29,7 +29,7 @@ def find_food(text, lookup, by_id):
     text = (text or "").strip()
     if text.lower() in lookup:
         return lookup[text.lower()]
-    m = re.search(r"\[((?:tkpi|myfcd)_\d{4}|ing_\d+)\]\s*$", text, re.I)
+    m = re.search(r"\[((?:tkpi|myfcd)_\d{4}|ing_\d+|dish_\d+)\]\s*$", text, re.I)
     return by_id.get(m.group(1).lower()) if m else None
 
 
@@ -92,6 +92,12 @@ def save_items(conn, items, eaten_at, meal_type):
         else:
             merged[fid] = {"food": it["food"], "grams": it["grams"]}
     for it in merged.values():
+        if it["food"]["food_id"].startswith("dish_"):      # one of your recipes: log it directly
+            conn.execute("INSERT INTO meal_log (eaten_at, meal_type, dish_id, servings) VALUES (?, ?, ?, ?)",
+                         (eaten_at.strftime("%Y-%m-%d %H:%M"), meal_type,
+                          int(it["food"]["food_id"][5:]),
+                          round(it["grams"] / it["food"]["dish_grams"], 3)))
+            continue
         ing = ingredient_for(conn, it["food"])
         dish_id = per100_dish(conn, ing, it["food"]["name"])
         conn.execute("INSERT INTO meal_log (eaten_at, meal_type, dish_id, servings) VALUES (?, ?, ?, ?)",
