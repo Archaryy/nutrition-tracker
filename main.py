@@ -1,9 +1,9 @@
 from datetime import date, datetime, timedelta
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from database import get_connection, init_db
-from food_match import load_foods, suggest, user_foods, CONFIDENT
+from food_match import load_foods, suggest, user_foods, dish_foods, CONFIDENT
 from food_match import search as search_foods
 import weights
 import base64
@@ -13,9 +13,31 @@ import photo_ai
 import photo_memory
 import photo_log
 import re
+import secrets
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent     # absolute paths, so it also works on a server
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
 
 app = FastAPI()
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+
+@app.middleware("http")
+async def password_gate(request: Request, call_next):
+    """If APP_PASSWORD is set, every page asks for it (the browser shows a small login box)."""
+    if not APP_PASSWORD:
+        return await call_next(request)
+    header = request.headers.get("authorization", "")
+    if header.startswith("Basic "):
+        try:
+            given = base64.b64decode(header[6:]).decode("utf-8").partition(":")[2]
+        except Exception:
+            given = ""
+        if secrets.compare_digest(given.encode("utf-8"), APP_PASSWORD.encode("utf-8")):
+            return await call_next(request)
+    return Response("Password required", status_code=401,
+                    headers={"WWW-Authenticate": 'Basic realm="Food Tracker"'})
 
 _HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 _BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus",
@@ -38,7 +60,7 @@ templates.env.filters["tgl"] = _tgl
 
 @app.get("/styles.css")
 def styles():
-    return FileResponse("templates/styles.css", media_type="text/css")
+    return FileResponse(BASE_DIR / "templates" / "styles.css", media_type="text/css")
 
 MEAL_TYPES = ["Sarapan", "Makan Siang", "Makan Malam", "Camilan"]
 
@@ -141,7 +163,7 @@ GROUP BY im.nutrient
 """
 
 
-def load_akg(path="akg.csv"):
+def load_akg(path=BASE_DIR / "akg.csv"):
     """AKG 2019 (Permenkes 28/2019, Tabel 1-3), adults and teens, as a list of rows."""
     try:
         with open(path, newline="", encoding="utf-8-sig") as f:
@@ -399,7 +421,7 @@ def _catalog(conn):
     for r in conn.execute("SELECT id, source FROM ingredients WHERE source IS NOT NULL"):
         for code in re.findall(r"(?:tkpi|myfcd)_\d{4}", r["source"], re.I):
             imported[code.lower()] = f"ing_{r['id']}"
-    foods = mine + [f for f in _FOODS_CSV if f["food_id"] not in imported]
+    foods = mine + dish_foods(conn) + [f for f in _FOODS_CSV if f["food_id"] not in imported]
     labels, lookup = photo_log.label_map(foods)
     by_id = {f["food_id"]: f for f in foods}
     for code, ing in imported.items():
@@ -423,7 +445,7 @@ def food_search(q: str = ""):
         foods, labels, _, _ = _catalog(conn)
     label_of = {f["food_id"]: l for f, l in zip(foods, labels)}
     return [{"label": label_of[f["food_id"]], "kcal": round(float(f["kcal"] or 0)),
-             "mine": f["food_id"].startswith("ing_")}
+             "mine": f["food_id"].startswith(("ing_", "dish_"))}
             for f in search_foods(q, foods, limit=8)]
 
 
