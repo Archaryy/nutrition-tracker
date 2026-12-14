@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Periksa label · Food Tracker{% endblock %}
+{% block heading %}Periksa label{% endblock %}
+{% block content %}
+<form method="post" action="/label/save" class="cols" id="labelForm">
+  <section class="panel">
+    <img src="{{ photo_src }}" alt="Foto label" class="meal-photo">
+    <p class="hint">Bandingkan angka di kanan dengan fotonya. Semua angka per 100 g (atau 100 ml). {{ scan.basis_note }}</p>
+    {% if scan.serving_size %}<p class="hint">Takaran saji: {{ scan.serving_size|round(1) }} g{% if scan.servings_per_pack %}, {{ scan.servings_per_pack|round(1) }} sajian per kemasan{% endif %}.</p>{% endif %}
+    <h2>Dimakan sekarang?</h2>
+    <label><input type="checkbox" name="log" value="1" {% if scan.serving_size %}checked{% endif %}> Catat ke harian</label>
+    <label for="eaten_g">Berat yang dimakan (g)</label>
+    <input id="eaten_g" name="eaten_g" type="number" min="1" max="2000" step="1" value="{{ scan.serving_size|round|int if scan.serving_size else '' }}">
+    <div class="row">
+      <div><label for="day">Tanggal</label><input id="day" name="day" type="date" value="{{ day }}" required></div>
+      <div><label for="time">Jam</label><input id="time" name="time" type="time" value="{{ now_time }}" required></div>
+    </div>
+    <label for="meal_type">Waktu makan</label>
+    <select id="meal_type" name="meal_type">
+      {% for m in meal_types %}<option {% if m == default_meal %}selected{% endif %}>{{ m }}</option>{% endfor %}
+    </select>
+  </section>
+
+  <div class="form-narrow">
+    {% if error %}<p class="note">{{ error }} Kamu tetap bisa mengisi angkanya sendiri di bawah.</p>{% endif %}
+    {% if warning %}<p class="note">{{ warning }}</p>{% endif %}
+    <label for="name">Nama produk</label>
+    <input id="name" name="name" value="{{ scan.product }}" required maxlength="80" placeholder="Contoh: Chitato sapi panggang">
+    <div class="row">
+      <div><label for="kcal">Kalori (kkal)</label><input id="kcal" name="kcal" type="number" step="0.1" min="0" value="{{ v.kcal }}" required></div>
+      <div><label for="protein_g">Protein (g)</label><input id="protein_g" name="protein_g" type="number" step="0.1" min="0" value="{{ v.protein_g }}" required></div>
+    </div>
+    <div class="row">
+      <div><label for="carbs_g">Karbohidrat (g)</label><input id="carbs_g" name="carbs_g" type="number" step="0.1" min="0" value="{{ v.carbs_g }}" required></div>
+      <div><label for="fat_g">Lemak (g)</label><input id="fat_g" name="fat_g" type="number" step="0.1" min="0" value="{{ v.fat_g }}" required></div>
+    </div>
+    <h2>Tambahan (boleh kosong)</h2>
+    <div class="row">
+      <div><label for="sugars_g">Gula (g)</label><input id="sugars_g" name="sugars_g" type="number" step="0.1" min="0" value="{{ v.sugars_g }}"></div>
+      <div><label for="fiber_g">Serat (g)</label><input id="fiber_g" name="fiber_g" type="number" step="0.1" min="0" value="{{ v.fiber_g }}"></div>
+    </div>
+    <div class="row">
+      <div><label for="saturated_fat_g">Lemak jenuh (g)</label><input id="saturated_fat_g" name="saturated_fat_g" type="number" step="0.1" min="0" value="{{ v.saturated_fat_g }}"></div>
+      <div><label for="sodium_mg">Natrium (mg)</label><input id="sodium_mg" name="sodium_mg" type="number" step="1" min="0" value="{{ v.sodium_mg }}"></div>
+    </div>
+    <label for="cholesterol_mg">Kolesterol (mg)</label>
+    <input id="cholesterol_mg" name="cholesterol_mg" type="number" step="1" min="0" value="{{ v.cholesterol_mg }}">
+    <button class="btn primary block" type="submit">Simpan</button>
+    <p class="hint"><a href="/label">Scan label lain</a></p>
+  </div>
+</form>
+{% endblock %}

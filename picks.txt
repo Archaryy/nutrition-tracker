@@ -64,3 +64,50 @@ ER039 = Jeruk manis
 ER054 = Mangga
 ER105 = Semangka
 ER067 = Melon
+# --- Added: more staples
+AP005 = Nasi merah      # cooked brown rice
+AP020 = Makaroni      # dry
+AP106 = Spaghetti matang      # cooked
+AP019 = Maizena
+HR011 = Telur puyuh
+FR007 = Hati ayam      # raw
+FR012 = Daging bebek      # raw
+KP002 = Mentega
+KP001 = Margarin
+JP003 = Keju
+JP011 = Yoghurt
+CR014 = Kacang hijau      # dry
+CR026 = Kacang merah      # dry
+CP051 = Oncom
+BR025 = Talas
+FP015 = Kornet sapi
+FP016 = Sosis sapi
+CP024 = Emping melinjo      # raw, unfried
+GP042 = Ikan teri kering
+CP036 = Selai kacang      # peanut butter
+
+# --- Added: vegetables and fruit
+DR018 = Daun bawang
+DR154 = Terong
+DR123 = Labu siam
+DR130 = Nangka muda
+DR134 = Petai
+DR090 = Jamur tiram
+DR142 = Sawi putih
+DR122 = Labu kuning
+DR133 = Pepaya muda
+ER070 = Nanas
+ER001 = Alpukat
+ER031 = Jambu biji
+ER081 = Pisang kepok
+ER100 = Salak pondoh
+ER040 = Jeruk nipis
+
+# --- Added: sweet
+MP010 = Madu
+MP008 = Selai buah
+MP003 = Cokelat susu
+myfcd_0003 = Biskuit Marie
+DR071 = Daun singkong
+FR019 = Daging kambing
+NR019 = Kemiri

@@ -1,8 +1,10 @@
-"""Ask a local vision model (Ollama) what is on a meal photo.
+"""Ask a vision model what is on a photo: Google Gemini (default when GEMINI_API_KEY is set)
+or a local model through Ollama.
 
-Setup (once):  install Ollama from ollama.com, then   ollama pull qwen3-vl:8b-instruct
-Change the model with the OLLAMA_MODEL environment variable if your computer is small
-(for example OLLAMA_MODEL=qwen3-vl:4b-instruct) or large. Nothing leaves your computer.
+Gemini:  put GEMINI_API_KEY=... in a file named .env next to main.py (or set it as an environment
+         variable). Photos are sent to Google.
+Ollama:  install Ollama from ollama.com, then   ollama pull qwen3-vl:8b-instruct
+         Nothing leaves your computer. Force it with PHOTO_BACKEND=ollama.
 """
 import base64
 import json
@@ -11,6 +13,26 @@ import re
 import urllib.error
 import urllib.request
 
+
+
+def _load_dotenv(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")):
+    """Read KEY=value lines from .env into the environment (real environment variables win)."""
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    key, _, value = line.partition("=")
+                    os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+    except FileNotFoundError:
+        pass
+
+
+_load_dotenv()
+
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+BACKEND = os.environ.get("PHOTO_BACKEND", "gemini" if GEMINI_KEY else "ollama").strip().lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3-vl:8b-instruct")
 TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "300"))
@@ -43,6 +65,10 @@ Reply with JSON only, in exactly this shape:
 
 def build_prompt():
     return PROMPT
+
+
+def model_name():
+    return GEMINI_MODEL if BACKEND == "gemini" else MODEL
 
 
 class PhotoAIError(Exception):
@@ -102,15 +128,59 @@ def parse_items(text):
     return unique[:15]
 
 
-def analyze(image_bytes):
-    """Send the photo to Ollama and return the detected items."""
+def _mime(image_bytes):
+    if image_bytes[:4] == b"\x89PNG":
+        return "image/png"
+    if image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/jpeg"
+
+
+def _ask_gemini(prompt, image_bytes):
+    if not GEMINI_KEY:
+        raise PhotoAIError("GEMINI_API_KEY is not set. Put it in a .env file next to main.py.")
+    config = {"temperature": 0, "responseMimeType": "application/json"}
+    if "flash" in GEMINI_MODEL:
+        config["thinkingConfig"] = {"thinkingBudget": 0}      # answer directly: faster and cheaper
+    payload = {
+        "contents": [{"parts": [
+            {"text": prompt},
+            {"inline_data": {"mime_type": _mime(image_bytes),
+                             "data": base64.b64encode(image_bytes).decode("ascii")}}]}],
+        "generationConfig": config,
+    }
+    request = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(request, timeout=min(TIMEOUT, 120)) as response:
+            reply = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 403):
+            raise PhotoAIError("Gemini refused the request. Check GEMINI_API_KEY and GEMINI_MODEL.")
+        if e.code == 404:
+            raise PhotoAIError(f"Gemini does not know the model '{GEMINI_MODEL}'. Check GEMINI_MODEL.")
+        if e.code == 429:
+            raise PhotoAIError("Gemini rate limit reached. Wait a minute and try again.")
+        raise PhotoAIError(f"Gemini returned an error ({e.code}).")
+    except (urllib.error.URLError, TimeoutError, ConnectionError):
+        raise PhotoAIError("Cannot reach Gemini. Check your internet connection.")
+    try:
+        parts = reply["candidates"][0]["content"]["parts"]
+        return "".join(p.get("text", "") for p in parts)
+    except (KeyError, IndexError, TypeError):
+        raise PhotoAIError("Gemini gave no answer (the photo may have been blocked). Try another photo.")
+
+
+def _ask_ollama(prompt, image_bytes):
     payload = {
         "model": MODEL,
         "stream": False,
         "format": "json",
         "think": False,                 # answer directly (some models "think" first and are slow)
         "options": {"temperature": 0},
-        "messages": [{"role": "user", "content": build_prompt(),
+        "messages": [{"role": "user", "content": prompt,
                       "images": [base64.b64encode(image_bytes).decode("ascii")]}],
     }
     request = urllib.request.Request(
@@ -125,4 +195,14 @@ def analyze(image_bytes):
         raise PhotoAIError(f"Ollama returned an error ({e.code}).")
     except (urllib.error.URLError, TimeoutError, ConnectionError):
         raise PhotoAIError("Cannot reach Ollama. Is it running? Start it, then try again.")
-    return parse_items((reply.get("message") or {}).get("content", ""))
+    return (reply.get("message") or {}).get("content", "")
+
+
+def ask(prompt, image_bytes):
+    """Send a prompt and a photo to the chosen backend; return the raw text answer."""
+    return (_ask_gemini if BACKEND == "gemini" else _ask_ollama)(prompt, image_bytes)
+
+
+def analyze(image_bytes):
+    """Send the meal photo to the model and return the detected items."""
+    return parse_items(ask(build_prompt(), image_bytes))

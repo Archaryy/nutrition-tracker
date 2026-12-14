@@ -12,6 +12,7 @@ import os
 import photo_ai
 import photo_memory
 import photo_log
+import label_scan
 import re
 
 app = FastAPI()
@@ -412,7 +413,8 @@ def photo_upload(request: Request):
     """Show the photo upload form."""
     return templates.TemplateResponse(request, "photo_upload.html", {
         "page": "photo",
-        "model": photo_ai.MODEL, 
+        "model": photo_ai.model_name(),
+        "cloud": photo_ai.BACKEND == "gemini",
         })
 
 
@@ -511,3 +513,93 @@ async def photo_save(request: Request):
             photo_log.save_items(conn, items, eaten_at, meal_type)
 
     return RedirectResponse(f"/?day={day.isoformat()}", status_code=303)
+
+
+# ---- nutrition label scanner -------------------------------------------------------------------
+
+def _label_form(scan_result=None, error=None, photo_src=""):
+    v = (scan_result or {}).get("per100", {})
+    return {"error": error, "photo_src": photo_src, "scan": scan_result or {},
+            "v": {k: ("" if v.get(k) is None else v[k]) for k in label_scan.FIELDS},
+            "warning": label_scan.energy_warning(v) if scan_result else ""}
+
+
+@app.get("/label")
+def label_upload(request: Request):
+    return templates.TemplateResponse(request, "label_upload.html", {
+        "page": "photo", "model": photo_ai.model_name(), "cloud": photo_ai.BACKEND == "gemini"})
+
+
+@app.post("/label")
+async def label_analyze(request: Request, photo: UploadFile = File(...)):
+    image_bytes = await photo.read()
+    photo_src = ("data:" + (photo.content_type or "image/jpeg") + ";base64,"
+                 + base64.b64encode(image_bytes).decode("ascii"))
+    result, error = None, None
+    try:
+        result = label_scan.scan(image_bytes)
+        if not result["readable"]:
+            error = "Tabel nilai gizi tidak terbaca di foto ini. Coba foto lebih dekat dan terang."
+    except photo_ai.PhotoAIError as exc:
+        error = str(exc)
+    now = datetime.now()
+    ctx = _label_form(result, error, photo_src)
+    ctx.update({"page": "photo", "day": date.today().isoformat(), "now_time": now.strftime("%H:%M"),
+                "default_meal": "Camilan", "meal_types": MEAL_TYPES})
+    return templates.TemplateResponse(request, "label_review.html", ctx)
+
+
+def _label_number(form, key, low=0, high=100000):
+    try:
+        n = float(str(form.get(key) or "").replace(",", "."))
+    except ValueError:
+        return None
+    return n if low <= n <= high else None
+
+
+@app.post("/label/save")
+async def label_save(request: Request):
+    """Store the reviewed label as one of your ingredients (per 100 g), optionally log it."""
+    form = await request.form()
+    name = " ".join((form.get("name") or "").split())[:80]
+    macros = {k: _label_number(form, k, high=1000 if k == "kcal" else 100)
+              for k in ("kcal", "protein_g", "carbs_g", "fat_g")}
+    if not name or None in macros.values():
+        raise HTTPException(status_code=400, detail="Nama dan kalori/protein/karbo/lemak per 100 g wajib diisi")
+    micros = {}
+    for field, column in label_scan.MICRO_COLUMNS.items():
+        n = _label_number(form, field)
+        if n is not None:
+            micros[column] = n
+
+    with get_connection() as conn:
+        row = conn.execute("SELECT id, source FROM ingredients WHERE name = ? COLLATE NOCASE", (name,)).fetchone()
+        if row and not (row["source"] or "").startswith("label"):
+            name = f"{name} (label)"                      # never overwrite a catalog ingredient
+            row = conn.execute("SELECT id FROM ingredients WHERE name = ? COLLATE NOCASE", (name,)).fetchone()
+        values = (macros["kcal"], macros["protein_g"], macros["carbs_g"], macros["fat_g"], "label: scan foto kemasan")
+        if row:
+            ingredient_id = row["id"]
+            conn.execute("UPDATE ingredients SET kcal_per_100g=?, protein_per_100g=?, carbs_per_100g=?, "
+                         "fat_per_100g=?, source=? WHERE id=?", values + (ingredient_id,))
+            conn.execute("DELETE FROM ingredient_micros WHERE ingredient_id = ?", (ingredient_id,))
+        else:
+            ingredient_id = conn.execute(
+                "INSERT INTO ingredients (name, kcal_per_100g, protein_per_100g, carbs_per_100g, "
+                "fat_per_100g, source) VALUES (?, ?, ?, ?, ?, ?)", (name,) + values).lastrowid
+        for column, amount in micros.items():
+            conn.execute("INSERT INTO ingredient_micros (ingredient_id, nutrient, per_100g, imputed) "
+                         "VALUES (?, ?, ?, 0)", (ingredient_id, column, amount))
+
+        grams = _label_number(form, "eaten_g", low=1, high=2000)
+        if form.get("log") and grams:
+            day = parse_day(form.get("day", ""))
+            try:
+                eaten_at = datetime.strptime(f"{day.isoformat()} {form.get('time', '')}", "%Y-%m-%d %H:%M")
+            except ValueError:
+                eaten_at = datetime.combine(day, datetime.now().time())
+            meal_type = form.get("meal_type") if form.get("meal_type") in MEAL_TYPES else "Camilan"
+            food = next(f for f in user_foods(conn) if f["food_id"] == f"ing_{ingredient_id}")
+            photo_log.save_items(conn, [{"food": food, "grams": grams}], eaten_at, meal_type)
+            return RedirectResponse(f"/?day={eaten_at.date().isoformat()}", status_code=303)
+    return RedirectResponse("/label?saved=1", status_code=303)

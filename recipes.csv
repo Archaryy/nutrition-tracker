@@ -258,3 +258,545 @@ Ayam bakar,1 potong,Kecap manis,15
 Ayam bakar,1 potong,Bawang merah,10
 Ayam bakar,1 potong,Bawang putih,5
 Ayam bakar,1 potong,Gula aren,5
+Nasi merah,1 piring,Nasi merah,200
+Nasi goreng telur,1 piring,Nasi putih,200
+Nasi goreng telur,1 piring,Telur ayam,55
+Nasi goreng telur,1 piring,Minyak goreng,10
+Nasi goreng telur,1 piring,Bawang merah,10
+Nasi goreng telur,1 piring,Bawang putih,5
+Nasi goreng telur,1 piring,Kecap manis,10
+Nasi goreng telur,1 piring,Cabai merah,5
+Nasi goreng sosis,1 piring,Nasi putih,200
+Nasi goreng sosis,1 piring,Sosis sapi,40
+Nasi goreng sosis,1 piring,Telur ayam,55
+Nasi goreng sosis,1 piring,Minyak goreng,10
+Nasi goreng sosis,1 piring,Bawang merah,10
+Nasi goreng sosis,1 piring,Bawang putih,5
+Nasi goreng sosis,1 piring,Kecap manis,10
+Nasi goreng teri,1 piring,Nasi putih,200
+Nasi goreng teri,1 piring,Ikan teri kering,15
+Nasi goreng teri,1 piring,Minyak goreng,10
+Nasi goreng teri,1 piring,Bawang merah,10
+Nasi goreng teri,1 piring,Bawang putih,5
+Nasi goreng teri,1 piring,Cabai rawit,5
+Nasi goreng teri,1 piring,Kecap manis,8
+Nasi campur,1 piring,Nasi putih,180
+Nasi campur,1 piring,Ayam mentah,50
+Nasi campur,1 piring,Telur ayam,30
+Nasi campur,1 piring,Tempe,30
+Nasi campur,1 piring,Wortel,25
+Nasi campur,1 piring,Kacang panjang,25
+Nasi campur,1 piring,Minyak goreng,10
+Nasi campur,1 piring,Kerupuk,8
+Nasi bakar ayam,1 bungkus,Nasi putih,200
+Nasi bakar ayam,1 bungkus,Ayam mentah,60
+Nasi bakar ayam,1 bungkus,Santan,20
+Nasi bakar ayam,1 bungkus,Bawang merah,10
+Nasi bakar ayam,1 bungkus,Bawang putih,5
+Nasi bakar ayam,1 bungkus,Cabai merah,5
+Nasi bakar ayam,1 bungkus,Minyak goreng,5
+Nasi telur dadar,1 piring,Nasi putih,200
+Nasi telur dadar,1 piring,Telur ayam,55
+Nasi telur dadar,1 piring,Minyak goreng,8
+Nasi telur dadar,1 piring,Bawang merah,5
+Nasi telur dadar,1 piring,Kecap manis,5
+Nasi ayam geprek,1 piring,Nasi putih,200
+Nasi ayam geprek,1 piring,Dada ayam,80
+Nasi ayam geprek,1 piring,Tepung terigu,25
+Nasi ayam geprek,1 piring,Tepung roti,15
+Nasi ayam geprek,1 piring,Minyak goreng,20
+Nasi ayam geprek,1 piring,Cabai rawit,15
+Nasi ayam geprek,1 piring,Bawang putih,5
+Ayam geprek,1 porsi,Dada ayam,80
+Ayam geprek,1 porsi,Tepung terigu,25
+Ayam geprek,1 porsi,Tepung roti,15
+Ayam geprek,1 porsi,Minyak goreng,20
+Ayam geprek,1 porsi,Cabai rawit,15
+Ayam geprek,1 porsi,Bawang putih,5
+Ayam penyet,1 potong,Paha ayam,100
+Ayam penyet,1 potong,Minyak goreng,12
+Ayam penyet,1 potong,Cabai rawit,15
+Ayam penyet,1 potong,Tomat,20
+Ayam penyet,1 potong,Bawang putih,5
+Ayam penyet,1 potong,Terasi,2
+Ayam goreng tepung,1 potong,Paha ayam,90
+Ayam goreng tepung,1 potong,Tepung terigu,25
+Ayam goreng tepung,1 potong,Tepung roti,10
+Ayam goreng tepung,1 potong,Minyak goreng,15
+Ayam goreng dada,1 potong,Dada ayam,100
+Ayam goreng dada,1 potong,Minyak goreng,8
+Ayam kecap,1 porsi,Ayam mentah,90
+Ayam kecap,1 porsi,Kecap manis,15
+Ayam kecap,1 porsi,Bawang bombay,20
+Ayam kecap,1 porsi,Bawang putih,5
+Ayam kecap,1 porsi,Minyak goreng,8
+Ayam woku,1 porsi,Ayam mentah,90
+Ayam woku,1 porsi,Cabai merah,15
+Ayam woku,1 porsi,Tomat,30
+Ayam woku,1 porsi,Bawang merah,15
+Ayam woku,1 porsi,Minyak goreng,8
+Ayam balado,1 porsi,Ayam mentah,90
+Ayam balado,1 porsi,Cabai merah,30
+Ayam balado,1 porsi,Bawang merah,15
+Ayam balado,1 porsi,Minyak goreng,12
+Nugget ayam goreng,5 potong,Nugget ayam,100
+Nugget ayam goreng,5 potong,Minyak goreng,10
+Hati ayam bumbu,1 porsi,Hati ayam,70
+Hati ayam bumbu,1 porsi,Kecap manis,10
+Hati ayam bumbu,1 porsi,Bawang merah,10
+Hati ayam bumbu,1 porsi,Minyak goreng,6
+Bebek goreng,1 potong,Daging bebek,120
+Bebek goreng,1 potong,Minyak goreng,10
+Lele goreng,1 ekor,Ikan lele,120
+Lele goreng,1 ekor,Minyak goreng,12
+Lele goreng,1 ekor,Bawang putih,3
+Pecel lele,1 porsi,Ikan lele,120
+Pecel lele,1 porsi,Minyak goreng,12
+Pecel lele,1 porsi,Nasi putih,180
+Ikan nila goreng,1 ekor,Ikan nila,150
+Ikan nila goreng,1 ekor,Minyak goreng,12
+Ikan bakar,1 ekor,Ikan kembung,120
+Ikan bakar,1 ekor,Kecap manis,8
+Ikan bakar,1 ekor,Minyak goreng,3
+Ikan bakar,1 ekor,Bawang putih,3
+Ikan bakar bumbu rica,1 porsi,Ikan tongkol,120
+Ikan bakar bumbu rica,1 porsi,Cabai merah,20
+Ikan bakar bumbu rica,1 porsi,Tomat,20
+Ikan bakar bumbu rica,1 porsi,Bawang merah,15
+Ikan bakar bumbu rica,1 porsi,Minyak goreng,8
+Pepes ikan,1 bungkus,Ikan kembung,100
+Pepes ikan,1 bungkus,Tomat,20
+Pepes ikan,1 bungkus,Cabai rawit,5
+Pepes ikan,1 bungkus,Bawang merah,10
+Pepes ikan,1 bungkus,Daun bawang,5
+Salmon panggang,1 potong,Salmon,120
+Salmon panggang,1 potong,Minyak goreng,5
+Salmon goreng,1 potong,Salmon,120
+Salmon goreng,1 potong,Minyak goreng,8
+Tuna panggang,1 potong,Tuna,120
+Tuna panggang,1 potong,Minyak goreng,5
+Cumi goreng tepung,1 porsi,Cumi,100
+Cumi goreng tepung,1 porsi,Tepung terigu,25
+Cumi goreng tepung,1 porsi,Tepung roti,10
+Cumi goreng tepung,1 porsi,Minyak goreng,15
+Udang saus padang,1 porsi,Udang,100
+Udang saus padang,1 porsi,Saos tomat,25
+Udang saus padang,1 porsi,Cabai merah,15
+Udang saus padang,1 porsi,Bawang bombay,20
+Udang saus padang,1 porsi,Minyak goreng,8
+Udang saus padang,1 porsi,Telur ayam,30
+Udang goreng tepung,5 ekor,Udang,100
+Udang goreng tepung,5 ekor,Tepung terigu,20
+Udang goreng tepung,5 ekor,Tepung roti,15
+Udang goreng tepung,5 ekor,Minyak goreng,15
+Telur mata sapi,1 butir,Telur ayam,55
+Telur mata sapi,1 butir,Minyak goreng,6
+Telur balado,1 porsi,Telur ayam,110
+Telur balado,1 porsi,Cabai merah,20
+Telur balado,1 porsi,Bawang merah,10
+Telur balado,1 porsi,Minyak goreng,10
+Telur orak-arik,1 porsi,Telur ayam,110
+Telur orak-arik,1 porsi,Minyak goreng,6
+Telur orak-arik,1 porsi,Bawang merah,5
+Telur orak-arik,1 porsi,Daun bawang,5
+Telur puyuh rebus,5 butir,Telur puyuh,50
+Telur asin dadar,1 porsi,Telur ayam,55
+Telur asin dadar,1 porsi,Bawang merah,5
+Telur asin dadar,1 porsi,Minyak goreng,6
+Telur asin dadar,1 porsi,Cabai merah,5
+Omelet sayur,1 porsi,Telur ayam,110
+Omelet sayur,1 porsi,Wortel,20
+Omelet sayur,1 porsi,Daun bawang,10
+Omelet sayur,1 porsi,Minyak goreng,6
+Omelet sayur,1 porsi,Susu sapi,20
+Tempe mendoan,3 potong,Tempe,60
+Tempe mendoan,3 potong,Tepung terigu,20
+Tempe mendoan,3 potong,Daun bawang,5
+Tempe mendoan,3 potong,Minyak goreng,12
+Tempe orek,1 porsi,Tempe,60
+Tempe orek,1 porsi,Kecap manis,10
+Tempe orek,1 porsi,Cabai merah,10
+Tempe orek,1 porsi,Bawang merah,10
+Tempe orek,1 porsi,Minyak goreng,8
+Tempe bacem,2 potong,Tempe,60
+Tempe bacem,2 potong,Gula aren,12
+Tempe bacem,2 potong,Kecap manis,8
+Tempe bacem,2 potong,Minyak goreng,5
+Tahu bacem,2 potong,Tahu,80
+Tahu bacem,2 potong,Gula aren,12
+Tahu bacem,2 potong,Kecap manis,8
+Tahu bacem,2 potong,Minyak goreng,5
+Tahu isi,2 buah,Tahu,80
+Tahu isi,2 buah,Tepung terigu,25
+Tahu isi,2 buah,Wortel,15
+Tahu isi,2 buah,Taoge,15
+Tahu isi,2 buah,Minyak goreng,15
+Tahu telur,1 porsi,Tahu,80
+Tahu telur,1 porsi,Telur ayam,55
+Tahu telur,1 porsi,Kecap manis,8
+Tahu telur,1 porsi,Minyak goreng,8
+Perkedel kentang,2 buah,Kentang,100
+Perkedel kentang,2 buah,Telur ayam,25
+Perkedel kentang,2 buah,Bawang merah,5
+Perkedel kentang,2 buah,Minyak goreng,12
+Bakwan sayur,3 buah,Tepung terigu,40
+Bakwan sayur,3 buah,Daun kubis,40
+Bakwan sayur,3 buah,Wortel,20
+Bakwan sayur,3 buah,Minyak goreng,18
+Pisang goreng,3 buah,Pisang kepok,150
+Pisang goreng,3 buah,Tepung terigu,30
+Pisang goreng,3 buah,Minyak goreng,15
+Tahu goreng tepung,3 buah,Tahu,90
+Tahu goreng tepung,3 buah,Tepung terigu,20
+Tahu goreng tepung,3 buah,Minyak goreng,15
+Singkong goreng,3 potong,Singkong,120
+Singkong goreng,3 potong,Minyak goreng,12
+Singkong rebus,1 potong,Singkong,120
+Ubi rebus,1 buah,Ubi jalar,150
+Ubi goreng,3 potong,Ubi jalar,120
+Ubi goreng,3 potong,Minyak goreng,12
+Jagung rebus,1 buah,Jagung muda,150
+Kentang goreng porsi,1 porsi,Kentang goreng,100
+Kentang rebus,1 buah,Kentang,150
+Keripik kentang bungkus kecil,1 bungkus kecil,Keripik kentang,30
+Emping goreng,1 genggam,Emping melinjo,20
+Emping goreng,1 genggam,Minyak goreng,6
+Sayur asem,1 mangkuk,Labu siam,40
+Sayur asem,1 mangkuk,Kacang panjang,30
+Sayur asem,1 mangkuk,Jagung muda,40
+Sayur asem,1 mangkuk,Nangka muda,20
+Sayur asem,1 mangkuk,Kacang tanah goreng,10
+Sayur asem,1 mangkuk,Tomat,20
+Sayur asem,1 mangkuk,Bawang merah,8
+Sayur asem,1 mangkuk,Gula aren,5
+Sayur asem,1 mangkuk,Air putih,200
+Sayur lodeh,1 mangkuk,Terong,40
+Sayur lodeh,1 mangkuk,Labu siam,40
+Sayur lodeh,1 mangkuk,Kacang panjang,30
+Sayur lodeh,1 mangkuk,Tahu,30
+Sayur lodeh,1 mangkuk,Santan,60
+Sayur lodeh,1 mangkuk,Bawang merah,10
+Sayur lodeh,1 mangkuk,Cabai merah,5
+Sayur lodeh,1 mangkuk,Air putih,150
+Sayur sop,1 mangkuk,Wortel,40
+Sayur sop,1 mangkuk,Daun kubis,40
+Sayur sop,1 mangkuk,Kentang,30
+Sayur sop,1 mangkuk,Buncis,20
+Sayur sop,1 mangkuk,Daun bawang,5
+Sayur sop,1 mangkuk,Bawang putih,5
+Sayur sop,1 mangkuk,Air putih,250
+Sop ayam kampung,1 mangkuk,Ayam mentah,60
+Sop ayam kampung,1 mangkuk,Wortel,30
+Sop ayam kampung,1 mangkuk,Kentang,40
+Sop ayam kampung,1 mangkuk,Daun bawang,5
+Sop ayam kampung,1 mangkuk,Bawang putih,5
+Sop ayam kampung,1 mangkuk,Air putih,250
+Sup jagung telur,1 mangkuk,Jagung muda,60
+Sup jagung telur,1 mangkuk,Telur ayam,30
+Sup jagung telur,1 mangkuk,Maizena,5
+Sup jagung telur,1 mangkuk,Bawang putih,3
+Sup jagung telur,1 mangkuk,Air putih,200
+Tumis buncis,1 porsi,Buncis,100
+Tumis buncis,1 porsi,Bawang putih,5
+Tumis buncis,1 porsi,Minyak goreng,8
+Tumis buncis,1 porsi,Cabai merah,5
+Tumis tauge,1 porsi,Taoge,100
+Tumis tauge,1 porsi,Daun bawang,5
+Tumis tauge,1 porsi,Bawang putih,3
+Tumis tauge,1 porsi,Minyak goreng,6
+Tumis sawi putih,1 porsi,Sawi putih,100
+Tumis sawi putih,1 porsi,Bawang putih,5
+Tumis sawi putih,1 porsi,Minyak goreng,6
+Tumis pakcoy,1 porsi,Pakcoy,100
+Tumis pakcoy,1 porsi,Bawang putih,5
+Tumis pakcoy,1 porsi,Minyak goreng,6
+Tumis brokoli,1 porsi,Brokoli,100
+Tumis brokoli,1 porsi,Bawang putih,5
+Tumis brokoli,1 porsi,Minyak goreng,6
+Tumis terong,1 porsi,Terong,100
+Tumis terong,1 porsi,Cabai merah,10
+Tumis terong,1 porsi,Bawang merah,10
+Tumis terong,1 porsi,Minyak goreng,10
+Tumis labu siam,1 porsi,Labu siam,100
+Tumis labu siam,1 porsi,Bawang putih,5
+Tumis labu siam,1 porsi,Minyak goreng,6
+Tumis jamur,1 porsi,Jamur tiram,100
+Tumis jamur,1 porsi,Bawang putih,5
+Tumis jamur,1 porsi,Kecap manis,5
+Tumis jamur,1 porsi,Minyak goreng,6
+Tumis kacang panjang,1 porsi,Kacang panjang,100
+Tumis kacang panjang,1 porsi,Bawang putih,5
+Tumis kacang panjang,1 porsi,Minyak goreng,6
+Tumis kacang panjang,1 porsi,Cabai merah,5
+Tumis daun singkong,1 porsi,Daun singkong,100
+Tumis daun singkong,1 porsi,Bawang merah,8
+Tumis daun singkong,1 porsi,Santan,20
+Tumis daun singkong,1 porsi,Minyak goreng,5
+Oseng pepaya muda,1 porsi,Pepaya muda,100
+Oseng pepaya muda,1 porsi,Cabai rawit,5
+Oseng pepaya muda,1 porsi,Bawang merah,10
+Oseng pepaya muda,1 porsi,Minyak goreng,6
+Urap sayur,1 porsi,Kangkung,50
+Urap sayur,1 porsi,Taoge,30
+Urap sayur,1 porsi,Kacang panjang,30
+Urap sayur,1 porsi,Kelapa parut,30
+Urap sayur,1 porsi,Cabai merah,5
+Urap sayur,1 porsi,Bawang merah,5
+Pecel sayur,1 porsi,Bayam,40
+Pecel sayur,1 porsi,Kangkung,40
+Pecel sayur,1 porsi,Taoge,30
+Pecel sayur,1 porsi,Kacang panjang,30
+Pecel sayur,1 porsi,Kacang tanah goreng,30
+Pecel sayur,1 porsi,Gula aren,8
+Pecel sayur,1 porsi,Cabai rawit,5
+Pecel sayur,1 porsi,Bawang putih,3
+Karedok,1 porsi,Kacang panjang,40
+Karedok,1 porsi,Daun kubis,40
+Karedok,1 porsi,Ketimun,40
+Karedok,1 porsi,Taoge,30
+Karedok,1 porsi,Terong,30
+Karedok,1 porsi,Kacang tanah goreng,30
+Karedok,1 porsi,Gula aren,8
+Karedok,1 porsi,Cabai rawit,5
+Lalapan,1 porsi,Ketimun,50
+Lalapan,1 porsi,Tomat,40
+Lalapan,1 porsi,Daun kubis,30
+Lalapan,1 porsi,Selada,20
+Sambal terasi,1 sendok makan,Cabai rawit,10
+Sambal terasi,1 sendok makan,Tomat,10
+Sambal terasi,1 sendok makan,Terasi,2
+Sambal terasi,1 sendok makan,Bawang merah,5
+Sambal terasi,1 sendok makan,Minyak goreng,3
+Pecel ayam,1 porsi,Paha ayam,100
+Pecel ayam,1 porsi,Minyak goreng,12
+Pecel ayam,1 porsi,Nasi putih,180
+Pecel ayam,1 porsi,Ketimun,30
+Pecel ayam,1 porsi,Tomat,20
+Pecel ayam,1 porsi,Cabai rawit,10
+Mie ayam,1 mangkuk,Mi basah,150
+Mie ayam,1 mangkuk,Ayam mentah,50
+Mie ayam,1 mangkuk,Minyak goreng,8
+Mie ayam,1 mangkuk,Kecap manis,8
+Mie ayam,1 mangkuk,Sawi hijau,30
+Mie ayam,1 mangkuk,Bawang putih,3
+Mie ayam bakso,1 mangkuk,Mi basah,150
+Mie ayam bakso,1 mangkuk,Ayam mentah,40
+Mie ayam bakso,1 mangkuk,Bakso sapi,50
+Mie ayam bakso,1 mangkuk,Minyak goreng,8
+Mie ayam bakso,1 mangkuk,Kecap manis,8
+Mie ayam bakso,1 mangkuk,Sawi hijau,30
+Mie kuah telur,1 mangkuk,Mie kering,80
+Mie kuah telur,1 mangkuk,Telur ayam,55
+Mie kuah telur,1 mangkuk,Sawi hijau,30
+Mie kuah telur,1 mangkuk,Bawang putih,3
+Mie kuah telur,1 mangkuk,Air putih,300
+Indomie goreng telur,1 bungkus,Mie instan goreng,85
+Indomie goreng telur,1 bungkus,Telur ayam,55
+Indomie goreng telur,1 bungkus,Minyak goreng,5
+Mie instan kuah,1 bungkus,Mie instan goreng,75
+Mie instan kuah,1 bungkus,Air putih,400
+Bihun kuah,1 mangkuk,Bihun,50
+Bihun kuah,1 mangkuk,Ayam mentah,30
+Bihun kuah,1 mangkuk,Sawi hijau,30
+Bihun kuah,1 mangkuk,Taoge,20
+Bihun kuah,1 mangkuk,Bawang putih,3
+Bihun kuah,1 mangkuk,Air putih,250
+Kwetiau siram seafood,1 piring,Kwetiau,200
+Kwetiau siram seafood,1 piring,Udang,40
+Kwetiau siram seafood,1 piring,Cumi,30
+Kwetiau siram seafood,1 piring,Sawi hijau,30
+Kwetiau siram seafood,1 piring,Minyak goreng,10
+Kwetiau siram seafood,1 piring,Bawang putih,5
+Kwetiau siram seafood,1 piring,Maizena,5
+Spaghetti bolognese,1 piring,Spaghetti matang,200
+Spaghetti bolognese,1 piring,Daging sapi,50
+Spaghetti bolognese,1 piring,Tomat,50
+Spaghetti bolognese,1 piring,Bawang bombay,20
+Spaghetti bolognese,1 piring,Minyak goreng,8
+Spaghetti bolognese,1 piring,Saos tomat,20
+Makaroni schotel,1 potong,Makaroni,40
+Makaroni schotel,1 potong,Telur ayam,40
+Makaroni schotel,1 potong,Susu sapi,60
+Makaroni schotel,1 potong,Keju,20
+Makaroni schotel,1 potong,Mentega,8
+Siomay,5 buah,Ikan tongkol,60
+Siomay,5 buah,Tepung terigu,20
+Siomay,5 buah,Kentang,50
+Siomay,5 buah,Daun kubis,30
+Siomay,5 buah,Tahu,30
+Siomay,5 buah,Kacang tanah goreng,20
+Batagor,5 potong,Ikan tongkol,70
+Batagor,5 potong,Tepung terigu,30
+Batagor,5 potong,Tahu,40
+Batagor,5 potong,Minyak goreng,15
+Batagor,5 potong,Kacang tanah goreng,20
+Batagor,5 potong,Kecap manis,10
+Pempek kapal selam,1 buah,Ikan tongkol,60
+Pempek kapal selam,1 buah,Tepung tapioka,60
+Pempek kapal selam,1 buah,Telur ayam,55
+Pempek kapal selam,1 buah,Minyak goreng,8
+Cilok,10 butir,Tepung tapioka,60
+Cilok,10 butir,Bakso sapi,30
+Cilok,10 butir,Kecap manis,10
+Cilok,10 butir,Saus sambal,10
+Cireng,5 buah,Tepung tapioka,60
+Cireng,5 buah,Tepung terigu,10
+Cireng,5 buah,Minyak goreng,15
+Cireng,5 buah,Bawang putih,3
+Lontong sayur,1 porsi,Nasi putih,150
+Lontong sayur,1 porsi,Labu siam,50
+Lontong sayur,1 porsi,Tahu,30
+Lontong sayur,1 porsi,Santan,50
+Lontong sayur,1 porsi,Telur ayam,30
+Lontong sayur,1 porsi,Kerupuk,10
+Lontong sayur,1 porsi,Bawang merah,8
+Ketoprak,1 porsi,Nasi putih,100
+Ketoprak,1 porsi,Tahu,50
+Ketoprak,1 porsi,Taoge,40
+Ketoprak,1 porsi,Ketimun,30
+Ketoprak,1 porsi,Kacang tanah goreng,30
+Ketoprak,1 porsi,Kecap manis,10
+Ketoprak,1 porsi,Kerupuk,10
+Ketoprak,1 porsi,Gula aren,8
+Rawon,1 mangkuk,Daging sapi,80
+Rawon,1 mangkuk,Taoge,20
+Rawon,1 mangkuk,Bawang merah,10
+Rawon,1 mangkuk,Bawang putih,5
+Rawon,1 mangkuk,Kemiri,5
+Rawon,1 mangkuk,Minyak goreng,8
+Rawon,1 mangkuk,Air putih,250
+Gudeg,1 porsi,Nangka muda,150
+Gudeg,1 porsi,Santan,60
+Gudeg,1 porsi,Gula aren,20
+Gudeg,1 porsi,Telur ayam,55
+Gudeg,1 porsi,Ayam mentah,50
+Gudeg,1 porsi,Bawang merah,15
+Tongseng kambing,1 porsi,Daging kambing,80
+Tongseng kambing,1 porsi,Daun kubis,50
+Tongseng kambing,1 porsi,Tomat,30
+Tongseng kambing,1 porsi,Kecap manis,15
+Tongseng kambing,1 porsi,Santan,30
+Tongseng kambing,1 porsi,Minyak goreng,8
+Sate kambing,10 tusuk,Daging kambing,100
+Sate kambing,10 tusuk,Kecap manis,10
+Sate kambing,10 tusuk,Bawang merah,15
+Sate kambing,10 tusuk,Minyak goreng,5
+Sate usus ayam,5 tusuk,Ayam mentah,50
+Sate usus ayam,5 tusuk,Kecap manis,5
+Sate usus ayam,5 tusuk,Minyak goreng,6
+Sate telur puyuh,3 tusuk,Telur puyuh,60
+Sate telur puyuh,3 tusuk,Kecap manis,5
+Sate telur puyuh,3 tusuk,Minyak goreng,3
+Pepes tahu,1 bungkus,Tahu,100
+Pepes tahu,1 bungkus,Daun bawang,5
+Pepes tahu,1 bungkus,Bawang merah,8
+Pepes tahu,1 bungkus,Cabai merah,5
+Sambal goreng tempe kentang,1 porsi,Tempe,50
+Sambal goreng tempe kentang,1 porsi,Kentang,60
+Sambal goreng tempe kentang,1 porsi,Cabai merah,15
+Sambal goreng tempe kentang,1 porsi,Bawang merah,10
+Sambal goreng tempe kentang,1 porsi,Santan,20
+Sambal goreng tempe kentang,1 porsi,Minyak goreng,8
+Sambal goreng ati,1 porsi,Hati ayam,60
+Sambal goreng ati,1 porsi,Kentang,40
+Sambal goreng ati,1 porsi,Santan,30
+Sambal goreng ati,1 porsi,Cabai merah,15
+Sambal goreng ati,1 porsi,Bawang merah,10
+Sambal goreng ati,1 porsi,Minyak goreng,8
+Rendang telur,1 butir,Telur ayam,55
+Rendang telur,1 butir,Santan,30
+Rendang telur,1 butir,Cabai merah,10
+Rendang telur,1 butir,Bawang merah,8
+Rendang telur,1 butir,Minyak goreng,5
+Pangsit goreng,5 buah,Tepung terigu,30
+Pangsit goreng,5 buah,Ayam mentah,30
+Pangsit goreng,5 buah,Minyak goreng,15
+Pangsit goreng,5 buah,Bawang putih,3
+Martabak telur,1 potong,Tepung terigu,40
+Martabak telur,1 potong,Telur ayam,55
+Martabak telur,1 potong,Daging sapi,30
+Martabak telur,1 potong,Daun bawang,10
+Martabak telur,1 potong,Minyak goreng,15
+Bubur kacang hijau,1 mangkuk,Kacang hijau,40
+Bubur kacang hijau,1 mangkuk,Santan,50
+Bubur kacang hijau,1 mangkuk,Gula aren,25
+Bubur kacang hijau,1 mangkuk,Air putih,150
+Kolak pisang,1 mangkuk,Pisang kepok,100
+Kolak pisang,1 mangkuk,Santan,80
+Kolak pisang,1 mangkuk,Gula aren,25
+Kolak pisang,1 mangkuk,Ubi jalar,40
+Bubur sumsum,1 mangkuk,Tepung beras,40
+Bubur sumsum,1 mangkuk,Santan,80
+Bubur sumsum,1 mangkuk,Gula aren,20
+Es teh manis,1 gelas,Teh tawar,200
+Es teh manis,1 gelas,Gula pasir,20
+Teh tawar,1 gelas,Teh tawar,200
+Kopi hitam gula,1 gelas,Kopi hitam,150
+Kopi hitam gula,1 gelas,Gula pasir,10
+Kopi susu gula aren,1 gelas,Kopi hitam,100
+Kopi susu gula aren,1 gelas,Susu sapi,100
+Kopi susu gula aren,1 gelas,Gula aren,15
+Kopi susu kental manis,1 gelas,Kopi hitam,150
+Kopi susu kental manis,1 gelas,Susu kental manis,25
+Susu coklat,1 gelas,Susu sapi,200
+Susu coklat,1 gelas,Cokelat susu,20
+Susu kedelai gelas,1 gelas,Susu kedelai,240
+Jus alpukat,1 gelas,Alpukat,100
+Jus alpukat,1 gelas,Susu sapi,100
+Jus alpukat,1 gelas,Susu kental manis,15
+Jus jeruk,1 gelas,Air jeruk,250
+Jus mangga,1 gelas,Mangga,150
+Jus mangga,1 gelas,Air putih,100
+Jus mangga,1 gelas,Gula pasir,10
+Es jeruk,1 gelas,Jeruk manis,150
+Es jeruk,1 gelas,Air putih,150
+Es jeruk,1 gelas,Gula pasir,15
+Air kelapa muda,1 gelas,Air kelapa,250
+Soda,1 kaleng,Minuman soda,330
+Yoghurt plain,1 cup,Yoghurt,150
+Oatmeal susu,1 mangkuk,Oat,40
+Oatmeal susu,1 mangkuk,Susu sapi,200
+Oatmeal susu,1 mangkuk,Madu,10
+Oatmeal pisang,1 mangkuk,Oat,40
+Oatmeal pisang,1 mangkuk,Air putih,150
+Oatmeal pisang,1 mangkuk,Pisang ambon,80
+Roti bakar cokelat,2 tangkup,Roti putih,70
+Roti bakar cokelat,2 tangkup,Margarin,10
+Roti bakar cokelat,2 tangkup,Cokelat susu,20
+Roti bakar selai kacang,2 tangkup,Roti putih,60
+Roti bakar selai kacang,2 tangkup,Selai kacang,30
+Roti selai,2 lembar,Roti putih,50
+Roti selai,2 lembar,Selai buah,25
+Roti selai,2 lembar,Margarin,5
+Roti telur,1 porsi,Roti putih,60
+Roti telur,1 porsi,Telur ayam,55
+Roti telur,1 porsi,Minyak goreng,5
+Sandwich telur,1 buah,Roti putih,70
+Sandwich telur,1 buah,Telur ayam,55
+Sandwich telur,1 buah,Mayones,10
+Sandwich telur,1 buah,Selada,10
+Sandwich telur,1 buah,Tomat,15
+Roti pisang,1 porsi,Roti putih,50
+Roti pisang,1 porsi,Pisang ambon,60
+Roti pisang,1 porsi,Susu kental manis,10
+Biskuit marie,4 keping,Biskuit Marie,30
+Es krim cup,1 cup,Es krim,100
+Alpukat potong,1 buah,Alpukat,150
+Pepaya potong,1 mangkuk,Pepaya,150
+Nanas potong,1 mangkuk,Nanas,150
+Jambu biji,1 buah,Jambu biji,150
+Salak,3 buah,Salak pondoh,100
+Jeruk,1 buah,Jeruk manis,130
+Pisang kepok rebus,2 buah,Pisang kepok,150
+Salad sayur,1 mangkuk,Selada,50
+Salad sayur,1 mangkuk,Ketimun,40
+Salad sayur,1 mangkuk,Tomat,40
+Salad sayur,1 mangkuk,Wortel,30
+Salad sayur,1 mangkuk,Mayones,15
+Salad buah,1 mangkuk,Apel,50
+Salad buah,1 mangkuk,Mangga,50
+Salad buah,1 mangkuk,Melon,50
+Salad buah,1 mangkuk,Yoghurt,50
+Salad buah,1 mangkuk,Madu,5
+Telur rebus 2,2 butir,Telur ayam,110
+Dada ayam rebus,1 potong,Dada ayam,100

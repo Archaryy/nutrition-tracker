@@ -53,6 +53,45 @@ Jeruk manis,45,0.9,11.2,0.2,TKPI 2017 ER039 (DABM-1964)
 Mangga,52,0.7,12.3,0,TKPI 2017 ER054 (KZGMI-2001)
 Semangka,28,0.5,6.9,0.2,TKPI 2017 ER105 (DABM-1964)
 Melon,37,0.6,7.8,0.4,TKPI 2017 ER067 (BKP)
+Nasi merah,149,2.8,32.5,0.4,TKPI 2017 AP005 (KZGPI-1990)
+Makaroni,353,8.7,78.7,0.4,TKPI 2017 AP020 (DABM-1964)
+Spaghetti matang,139,7.4,22.6,2.1,TKPI 2017 AP106 (KZGMS-1993)
+Maizena,341,0.3,85,0,TKPI 2017 AP019 (DABM-1964)
+Telur puyuh,116,10.7,1.6,7,TKPI 2017 HR011 (FCTEA-1972)
+Hati ayam,261,27.4,1.6,16.1,TKPI 2017 FR007 (KZGMS-1993)
+Daging bebek,321,16,0,28.6,TKPI 2017 FR012 (DABM-1964)
+Mentega,742,0.5,1.4,81.6,TKPI 2017 KP002 (DABM-1964)
+Margarin,720,0.6,0.4,81,TKPI 2017 KP001 (DABM-1964)
+Keju,326,22.8,13.1,20.3,TKPI 2017 JP003 (DABM-1964)
+Yoghurt,52,3.3,4,2.5,TKPI 2017 JP011 (DABM-1964)
+Kacang hijau,323,22.9,56.8,1.5,TKPI 2017 CR014 (KZGPI-1990)
+Kacang merah,314,22.1,56.2,1.1,TKPI 2017 CR026 (KZGPI-1990)
+Oncom,187,13,22.6,6,TKPI 2017 CP051 (DABM-1964)
+Talas,108,1.4,25,0.4,TKPI 2017 BR025 (KZGPI-1990)
+Kornet sapi,289,16,0,25,TKPI 2017 FP015 (DABM-1964)
+Sosis sapi,448,14.5,2.3,42.3,TKPI 2017 FP016 (DABM-1964)
+Emping melinjo,345,12,71.5,1.5,TKPI 2017 CP024 (DABM-1964)
+Ikan teri kering,170,33.4,0,3,TKPI 2017 GP042 (DABM-60/64)
+Selai kacang,590,27,20.9,49,TKPI 2017 CP036 (DABM-1964)
+Daun bawang,41,2,7.8,0.3,TKPI 2017 DR018 (KZGMI-2001)
+Terong,28,1.1,5.5,0.2,TKPI 2017 DR154 (DABM-1964)
+Labu siam,30,0.6,6.7,0.1,TKPI 2017 DR123 (DABM-1964)
+Nangka muda,57,2,11.3,0.4,TKPI 2017 DR130 (DABM-1964)
+Petai,92,5.4,15.2,1.1,TKPI 2017 DR134 (KZGMI-2001)
+Jamur tiram,30,1.9,5.5,0.1,TKPI 2017 DR090 (BKP)
+Sawi putih,9,1,1.7,0.1,TKPI 2017 DR142 (KZGPI-1990)
+Labu kuning,51,1.7,10,0.5,TKPI 2017 DR122 (KZGMI-2001)
+Pepaya muda,29,2.1,4.9,0.1,TKPI 2017 DR133 (DABM-1964)
+Nanas,40,0.6,9.9,0.3,TKPI 2017 ER070 (KZGPI-1990)
+Alpukat,85,0.9,7.7,6.5,TKPI 2017 ER001 (DABM-1964)
+Jambu biji,49,0.9,12.2,0.3,TKPI 2017 ER031 (DABM-1964)
+Pisang kepok,109,0.8,26.3,0.5,TKPI 2017 ER081 (KZGMI-2001)
+Salak pondoh,87,0.8,20.1,0.4,TKPI 2017 ER100 (KZGPI-1990)
+Jeruk nipis,44,0.5,10,0.2,TKPI 2017 ER040 (KZGPI-1990)
+Madu,294,0.3,79.5,0,TKPI 2017 MP010 (DABM-1964)
+Selai buah,239,0.5,64.5,0.6,TKPI 2017 MP008 (DABM-1964)
+Cokelat susu,565,9,53.6,35,TKPI 2017 MP003 (DABM-1964)
+Biskuit Marie,446.2,8.5,65.1,16.9,MyFCD myfcd_0003 via food-nutrition
 Daun singkong,50,6.2,7.1,1.1,TKPI 2017 DR071 (KZGPI-1990)
 Daging kambing,149,16.6,0,9.2,TKPI 2017 FR019 (DABM-1964)
 Kemiri,675,19,8,63,TKPI 2017 NR019 (DABM-1964)
@@ -64,3 +103,32 @@ Kwetiau,110,1.8,25,0.2,estimate: fresh rice noodle; check your pack
 Bakso sapi,200,10,12,12,estimate: beef meatball; varies a lot by brand
 Saus sambal,90,1.5,20,0.5,estimate: replace with your bottle label
 Saus tiram,50,1,11,0.1,estimate: replace with your bottle label
+Dada ayam,120,22.5,0,2.6,estimate: raw skinless chicken breast (USDA)
+Paha ayam,121,19.7,0,4.1,estimate: raw skinless chicken thigh (USDA)
+Ikan lele,105,18,0,2.9,estimate: raw catfish (USDA)
+Ikan nila,96,20.1,0,1.7,estimate: raw tilapia (USDA)
+Salmon,208,20.4,0,13.4,estimate: raw Atlantic salmon (USDA)
+Tuna,109,24.4,0,0.5,estimate: raw yellowfin tuna (USDA)
+Oat,379,13.2,67.7,6.5,estimate: rolled oats dry; check your pack label
+Brokoli,34,2.8,6.6,0.4,estimate: raw (USDA)
+Kembang kol,25,1.9,5,0.3,estimate: raw (USDA)
+Pakcoy,13,1.5,2.2,0.2,estimate: raw (USDA)
+Selada,15,1.4,2.9,0.2,estimate: raw lettuce (USDA)
+Pepaya,43,0.5,10.8,0.3,estimate: ripe papaya (USDA)
+Tepung beras,366,6,80,1.4,estimate: rice flour; check your pack label
+Tepung tapioka,358,0.2,88.7,0,estimate: tapioca starch; check your pack label
+Tepung roti,395,13,72,5,estimate: breadcrumbs; check your pack label
+Nugget ayam,296,15,18,18,estimate: frozen chicken nugget; varies a lot by brand
+Kentang goreng,312,3.4,41,15,estimate: fried french fries (USDA)
+Keripik kentang,536,7,53,35,estimate: potato chips; check your pack label
+Es krim,207,3.5,24,11,estimate: vanilla ice cream (USDA)
+Kecap asin,53,8.1,4.9,0.6,estimate: soy sauce (USDA)
+Mayones,680,1,0.6,75,estimate: mayonnaise; check your jar label
+Kopi hitam,1,0.1,0,0,estimate: brewed black coffee without sugar
+Teh tawar,1,0,0.3,0,estimate: brewed tea without sugar
+Air jeruk,45,0.7,10.4,0.2,estimate: orange juice (USDA)
+Minuman soda,42,0,10.6,0,estimate: cola soft drink (USDA)
+Susu kedelai,33,2.9,1.7,1.6,estimate: unsweetened soy milk (USDA)
+Air kelapa,19,0.7,3.7,0.2,estimate: coconut water (USDA)
+Sambal botolan,70,1.5,14,1,estimate: bottled chilli sauce; check your bottle label
+Bumbu kacang instan,450,17,30,30,estimate: instant peanut sauce mix; check your pack label

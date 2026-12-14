@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Scan label · Food Tracker{% endblock %}
+{% block heading %}Scan label gizi{% endblock %}
+{% block content %}
+<form id="photoForm" class="cols" method="post" action="/label" enctype="multipart/form-data">
+  <section class="panel fit">
+    <h2 style="margin-top:0">Label kemasan</h2>
+    <p class="lead">Foto tabel nilai gizi.</p>
+    <p class="sub">Untuk snack, saus, minuman, mi instan, dan makanan kemasan lain. Foto tabel "Informasi Nilai Gizi" dari dekat, lurus, dan terang.</p>
+    <p class="hint">Angka dibaca dari label, lalu kamu periksa sebelum disimpan. Disimpan sebagai bahan per 100 g, jadi bisa dipakai lagi lewat foto makanan dan catatan harian.</p>
+    {% if cloud %}<p class="hint">Foto dikirim ke Google ({{ model }}) untuk dibaca.</p>
+    {% else %}<p class="hint">Dibaca di komputer ini oleh model lokal ({{ model }}).</p>{% endif %}
+    <p class="hint"><a href="/photo">Foto piring makanan</a></p>
+  </section>
+
+  <div class="form-narrow">
+    <div class="drop" id="drop">
+      <span id="dropIdle" style="display:contents">
+        {{ icon("photo") }}
+        <strong>Belum ada foto</strong>
+        <span>Ambil foto label atau pilih dari galeri.</span>
+      </span>
+      <img id="preview" alt="" hidden>
+    </div>
+    <div class="pick">
+      <label class="btn primary" for="cam">{{ icon("photo") }} Kamera</label>
+      <label class="btn" for="gal">{{ icon("gallery") }} Galeri</label>
+      <input id="cam" type="file" accept="image/*" capture="environment">
+      <input id="gal" type="file" accept="image/*">
+    </div>
+    <input id="photo" name="photo" type="file" accept="image/*" hidden required>
+    <button id="go" class="btn primary block" type="submit" disabled>Baca label</button>
+  </div>
+</form>
+
+<script>
+  // Labels have small print, so keep more pixels than for a meal photo.
+  async function shrinkPhoto(file, maxSide) {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("toBlob failed")); }, "image/jpeg", 0.9);
+    });
+  }
+  const form = document.getElementById("photoForm"), main = document.getElementById("photo"),
+        go = document.getElementById("go"), preview = document.getElementById("preview"),
+        idle = document.getElementById("dropIdle");
+  function chosen(input) {
+    const file = input.files[0];
+    if (!file) return;
+    main.files = input.files;
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false; idle.style.display = "none"; go.disabled = false;
+  }
+  document.getElementById("cam").addEventListener("change", function () { chosen(this); });
+  document.getElementById("gal").addEventListener("change", function () { chosen(this); });
+  form.addEventListener("submit", async function (e) {
+    go.disabled = true; go.textContent = "Membaca label…";
+    const file = main.files[0];
+    if (!file || file.size < 2000000 || form.dataset.ready) return;
+    e.preventDefault();
+    try {
+      const blob = await shrinkPhoto(file, 2000);
+      const dt = new DataTransfer();
+      dt.items.add(new File([blob], "label.jpg", { type: "image/jpeg" }));
+      main.files = dt.files;
+    } catch (err) { /* send the original */ }
+    form.dataset.ready = "1";
+    form.submit();
+  });
+</script>
+{% endblock %}

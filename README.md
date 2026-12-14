@@ -10,6 +10,7 @@ Runs on your own computer. By default nothing leaves it.
 - **Review before saving:** every item can be changed. Type to search the food list, tap an alternative, edit grams.
 - **Portion estimate:** from piece counts, how much of the plate a food covers, or the model's own guess. Shows which one was used.
 - **Learns from you:** if you correct a food, the app suggests your choice next time.
+- **Label scan:** photo of a nutrition facts table on a snack, sauce or drink. The numbers are read, converted to per 100 g, checked by you, and saved as your own ingredient (with sugar, sodium, fibre when printed). Optionally logs what you ate at the same time. Page: `/label`.
 - **Manual entry**, a **weekly view** with charts, and a **settings** page for your profile and targets.
 - Works on phone and desktop layouts.
 
@@ -38,8 +39,8 @@ Set these in the same terminal before `uvicorn`.
 | `OLLAMA_MODEL` | `qwen3-vl:8b-instruct` | Local model name. Must match `ollama list`. |
 | `OLLAMA_URL` | `http://localhost:11434` | Where Ollama runs. |
 | `OLLAMA_TIMEOUT` | `300` | Seconds to wait for the model. |
-| `PHOTO_BACKEND` | `ollama` | Set to `gemini` for the optional Google backend. |
-| `GEMINI_API_KEY` | none | Key from aistudio.google.com. |
+| `PHOTO_BACKEND` | `gemini` if a key is set, else `ollama` | Which model reads photos. |
+| `GEMINI_API_KEY` | none | Key from aistudio.google.com. Easiest: a `.env` file next to `main.py` containing `GEMINI_API_KEY=your-key` (it is git-ignored). |
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Check the current name in AI Studio. |
 
 **Privacy:** with the default setup, photos stay on your computer. With `PHOTO_BACKEND=gemini` photos are sent to Google, and on the free tier Google may use them to improve its products. Never commit your API key.
