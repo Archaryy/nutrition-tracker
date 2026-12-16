@@ -31,7 +31,7 @@ def _load_dotenv(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 _load_dotenv()
 
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 BACKEND = os.environ.get("PHOTO_BACKEND", "gemini" if GEMINI_KEY else "ollama").strip().lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3-vl:8b-instruct")
