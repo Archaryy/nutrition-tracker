@@ -10,6 +10,7 @@ import base64
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 
@@ -31,7 +32,7 @@ def _load_dotenv(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 _load_dotenv()
 
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 BACKEND = os.environ.get("PHOTO_BACKEND", "gemini" if GEMINI_KEY else "ollama").strip().lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3-vl:8b-instruct")
@@ -136,11 +137,35 @@ def _mime(image_bytes):
     return "image/jpeg"
 
 
+GEMINI_FALLBACK = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+_BUSY = (429, 500, 502, 503, 504)       # Google is overloaded or hiccuping: worth trying again
+
+
 def _ask_gemini(prompt, image_bytes):
+    """Try the main model up to 3 times, then the fallback model once, when Google is busy."""
+    attempts = [(GEMINI_MODEL, 0), (GEMINI_MODEL, 2), (GEMINI_MODEL, 5)]
+    if GEMINI_FALLBACK and GEMINI_FALLBACK != GEMINI_MODEL:
+        attempts.append((GEMINI_FALLBACK, 0))
+    error = None
+    for model, wait in attempts:
+        if wait:
+            time.sleep(wait)
+        try:
+            return _gemini_once(prompt, image_bytes, model)
+        except _Busy as e:
+            error = e
+    raise PhotoAIError(f"Gemini is not answering ({error}). Check your connection, wait a minute and try again.")
+
+
+class _Busy(Exception):
+    pass
+
+
+def _gemini_once(prompt, image_bytes, model):
     if not GEMINI_KEY:
         raise PhotoAIError("GEMINI_API_KEY is not set. Put it in a .env file next to main.py.")
     config = {"temperature": 0, "responseMimeType": "application/json"}
-    if "flash" in GEMINI_MODEL:
+    if "flash" in model and "lite" not in model:      # lite models reject this setting
         config["thinkingConfig"] = {"thinkingBudget": 0}      # answer directly: faster and cheaper
     payload = {
         "contents": [{"parts": [
@@ -150,22 +175,28 @@ def _ask_gemini(prompt, image_bytes):
         "generationConfig": config,
     }
     request = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
     try:
-        with urllib.request.urlopen(request, timeout=min(TIMEOUT, 120)) as response:
+        with urllib.request.urlopen(request, timeout=30) as response:
             reply = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if e.code in (400, 403):
             raise PhotoAIError("Gemini refused the request. Check GEMINI_API_KEY and GEMINI_MODEL.")
         if e.code == 404:
-            raise PhotoAIError(f"Gemini does not know the model '{GEMINI_MODEL}'. Check GEMINI_MODEL.")
-        if e.code == 429:
-            raise PhotoAIError("Gemini rate limit reached. Wait a minute and try again.")
+            raise PhotoAIError(f"Gemini does not know the model '{model}'. Check GEMINI_MODEL.")
+        if e.code in _BUSY:
+            raise _Busy(f"error {e.code}")
         raise PhotoAIError(f"Gemini returned an error ({e.code}).")
-    except (urllib.error.URLError, TimeoutError, ConnectionError):
-        raise PhotoAIError("Cannot reach Gemini. Check your internet connection.")
+    except TimeoutError:
+        raise _Busy("no answer in time")
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, TimeoutError):
+            raise _Busy("no answer in time")
+        raise PhotoAIError(f"Cannot reach Gemini ({e.reason}). Check your internet connection, VPN or firewall.")
+    except ConnectionError as e:
+        raise PhotoAIError(f"Cannot reach Gemini ({e}). Check your internet connection, VPN or firewall.")
     try:
         parts = reply["candidates"][0]["content"]["parts"]
         return "".join(p.get("text", "") for p in parts)

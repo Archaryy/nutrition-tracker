@@ -9,7 +9,7 @@
     <p class="hint">Bandingkan angka di kanan dengan fotonya. Semua angka per 100 g (atau 100 ml). {{ scan.basis_note }}</p>
     {% if scan.serving_size %}<p class="hint">Takaran saji: {{ scan.serving_size|round(1) }} g{% if scan.servings_per_pack %}, {{ scan.servings_per_pack|round(1) }} sajian per kemasan{% endif %}.</p>{% endif %}
     <h2>Dimakan sekarang?</h2>
-    <label><input type="checkbox" name="log" value="1" {% if scan.serving_size %}checked{% endif %}> Catat ke harian</label>
+    <label class="check"><input type="checkbox" name="log" value="1" {% if scan.serving_size %}checked{% endif %}><span>Catat ke harian</span></label>
     <label for="eaten_g">Berat yang dimakan (g)</label>
     <input id="eaten_g" name="eaten_g" type="number" min="1" max="2000" step="1" value="{{ scan.serving_size|round|int if scan.serving_size else '' }}">
     <div class="row">

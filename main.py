@@ -37,9 +37,13 @@ def _tgl(d, style="long"):
 templates.env.filters["hari"] = _hari
 templates.env.filters["tgl"] = _tgl
 
+templates.env.globals["css_version"] = lambda: int(os.path.getmtime("templates/styles.css"))
+
+
 @app.get("/styles.css")
 def styles():
-    return FileResponse("templates/styles.css", media_type="text/css")
+    return FileResponse("templates/styles.css", media_type="text/css",
+                        headers={"Cache-Control": "no-cache"})
 
 MEAL_TYPES = ["Sarapan", "Makan Siang", "Makan Malam", "Camilan"]
 

@@ -41,7 +41,7 @@ Set these in the same terminal before `uvicorn`.
 | `OLLAMA_TIMEOUT` | `300` | Seconds to wait for the model. |
 | `PHOTO_BACKEND` | `gemini` if a key is set, else `ollama` | Which model reads photos. |
 | `GEMINI_API_KEY` | none | Key from aistudio.google.com. Easiest: a `.env` file next to `main.py` containing `GEMINI_API_KEY=your-key` (it is git-ignored). |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Alias that follows the newest Flash model. Pin a name from AI Studio if you want it fixed. |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Check the current name in AI Studio; old names get retired. `GEMINI_FALLBACK_MODEL` (default `gemini-3.5-flash-lite`) is used when this one is busy. |
 
 **Privacy:** with the default setup, photos stay on your computer. With `PHOTO_BACKEND=gemini` photos are sent to Google, and on the free tier Google may use them to improve its products. Never commit your API key.
 
