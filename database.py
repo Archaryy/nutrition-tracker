@@ -179,6 +179,14 @@ def init_db():
             servings REAL NOT NULL DEFAULT 1,
             note TEXT
         );
+
+        CREATE TABLE IF NOT EXISTS targets (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            kcal REAL NOT NULL,
+            protein REAL NOT NULL,
+            carbs REAL NOT NULL,
+            fat REAL NOT NULL
+        );
         """)
 
 def dish_totals(conn):

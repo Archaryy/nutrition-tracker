@@ -8,6 +8,7 @@ from food_match import search as search_foods
 import weights
 import base64
 import csv
+import io
 import os
 import photo_ai
 import photo_memory
@@ -66,12 +67,6 @@ MEAL_TYPES = ["Sarapan", "Makan Siang", "Makan Malam", "Camilan"]
 
 init_db()
 
-with get_connection() as _conn:
-    _conn.execute("""
-                  CREATE TABLE IF NOT EXISTS targets (
-            id INTEGER PRIMARY KEY CHECK (id = 1),
-            kcal REAL NOT NULL, protein REAL NOT NULL, carbs REAL NOT NULL, fat REAL NOT NULL)
-                  """)
 ACTIVITIES = [
     ("1.2", "Hampir tidak olahraga (kerja duduk)"),
     ("1.375", "Olahraga ringan 1-3x/minggu"),
@@ -351,6 +346,64 @@ def week(request: Request, end: str = ""):
         "logged_days": len(logged), "scale": scale, "micros": micros, "akg": akg,
         "prev_end": last - timedelta(days=7), "next_end": last + timedelta(days=7),
     })
+
+
+EXPORT_SQL = """
+SELECT m.id, m.eaten_at, m.meal_type, m.servings, d.name, d.serving_label,
+       m.servings * COALESCE(SUM(di.grams), 0) AS grams,
+       m.servings * COALESCE(SUM(i.kcal_per_100g    * di.grams / 100.0), 0) AS kcal,
+       m.servings * COALESCE(SUM(i.protein_per_100g * di.grams / 100.0), 0) AS protein,
+       m.servings * COALESCE(SUM(i.carbs_per_100g   * di.grams / 100.0), 0) AS carbs,
+       m.servings * COALESCE(SUM(i.fat_per_100g     * di.grams / 100.0), 0) AS fat
+FROM meal_log m
+JOIN dishes d ON d.id = m.dish_id
+LEFT JOIN dish_ingredients di ON di.dish_id = d.id
+LEFT JOIN ingredients i ON i.id = di.ingredient_id
+GROUP BY m.id
+ORDER BY m.eaten_at, m.id
+"""
+
+EXPORT_MICRO_SQL = """
+SELECT m.id, im.nutrient, SUM(m.servings * im.per_100g * di.grams / 100.0) AS total
+FROM meal_log m
+JOIN dish_ingredients di ON di.dish_id = m.dish_id
+JOIN ingredient_micros im ON im.ingredient_id = di.ingredient_id
+GROUP BY m.id, im.nutrient
+"""
+
+
+def export_csv(conn):
+    """The whole meal log as CSV text, one row per entry. Grams are the recipe's ingredient
+    weight times the portions. A micronutrient is left empty when none of the food's
+    ingredients have a value for it (unknown, not zero)."""
+    micros = {(r["id"], r["nutrient"]): r["total"] for r in conn.execute(EXPORT_MICRO_SQL)}
+    micro_cols = [(key, f"{label.lower().replace(' ', '_')}_{unit}")
+                  for key, (label, unit, _) in MICROS.items()]
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["tanggal", "jam", "waktu_makan", "makanan", "porsi", "ukuran_porsi", "gram",
+                     "kcal", "protein_g", "karbo_g", "lemak_g"] + [col for _, col in micro_cols])
+    for e in conn.execute(EXPORT_SQL):
+        day, _, time = e["eaten_at"].partition(" ")
+        row = [day, time, e["meal_type"] or "", e["name"], round(e["servings"], 3),
+               e["serving_label"], round(e["grams"], 1)]
+        row += [round(e[k], 1) for k in ("kcal", "protein", "carbs", "fat")]
+        for key, _ in micro_cols:
+            total = micros.get((e["id"], key))
+            row.append("" if total is None else round(total, 2))
+        writer.writerow(row)
+    return out.getvalue()
+
+
+@app.get("/export")
+def export():
+    """Download every logged meal as a CSV file (opens in Excel or Google Sheets)."""
+    with get_connection() as conn:
+        text = export_csv(conn)
+    return Response(text.encode("utf-8-sig"),          # the BOM lets Excel read Indonesian text right
+                    media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition":
+                             f'attachment; filename="food-log-{date.today().isoformat()}.csv"'})
 
 
 def _float(text):
